@@ -1,0 +1,101 @@
+{
+  "name": "devhub",
+  "version": "0.1.0",
+  "description": "Local developer hub — projects, resources, and quick-access overlay",
+  "license": "GPL-3.0-only",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "//test-abi": "Tests run under electron-as-node (scripts/vitest-electron.mjs) so the Electron-ABI better-sqlite3 build pinned by the postinstall electron-rebuild loads with no per-run rebuild — one native ABI for app + tests, and --watch works.",
+    "test": "node scripts/vitest-electron.mjs run",
+    "test:watch": "node scripts/vitest-electron.mjs",
+    "//e2e": "E2E (Playwright _electron) is a separate tier: it builds, then drives the real built app. Kept out of `test` so the unit tier stays fast and never launches Electron.",
+    "test:e2e": "npm run build && playwright test",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "//prepare": "Installs the committed git hooks (husky) on every `npm install` — see .husky/pre-push (typecheck + fast tests before push).",
+    "prepare": "husky",
+    "dist": "npm run build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@tiptap/react": "^3.23.1",
+    "@tiptap/starter-kit": "^3.23.1",
+    "better-sqlite3": "^12.11.1",
+    "chokidar": "^5.0.0",
+    "react": "^18.3.1",
+    "react-colorful": "^5.7.0",
+    "react-dom": "^18.3.1",
+    "react-resizable-panels": "^4.11.2",
+    "sortablejs": "^1.15.7",
+    "tiptap-markdown": "^0.9.0",
+    "zustand": "^4.5.2"
+  },
+  "build": {
+    "appId": "com.devhub",
+    "productName": "DevHub",
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "!out/**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "public/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "resources/tutorial",
+        "to": "tutorial"
+      }
+    ],
+    "win": {
+      "icon": "public/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "@electron/rebuild": "^4.0.4",
+    "@playwright/test": "^1.60.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/chokidar": "^1.7.5",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@types/sortablejs": "^1.15.9",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^2.3.0",
+    "husky": "^9.1.7",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4",
+    "vitest": "^4.1.7"
+  }
+}

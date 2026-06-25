@@ -1,0 +1,13 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
+  "include": ["electron/**/*", "src/main/**/*", "src/preload/**/*", "src/types/**/*", "src/utils/colors.ts", "test/fixtures/**/*", "vite.config.ts"],
+  "compilerOptions": {
+    "strict": true,
+    "composite": true,
+    "outDir": "out",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
+}

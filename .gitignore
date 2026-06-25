@@ -1,0 +1,21 @@
+node_modules/
+out/
+dist/
+.env
+
+# Machine-local / editor
+.claude/settings.local.json
+*.lnk
+
+# Local test fixtures & scratch
+test_watch_folder*/
+New Tekstni dokument*.txt
+
+# Work documents (do not commit)
+*.docx
+
+# Generated test artifacts (never commit)
+coverage/
+playwright-report/
+test-results/
+reports/

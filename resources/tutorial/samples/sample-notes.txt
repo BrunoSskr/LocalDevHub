@@ -1,0 +1,4 @@
+Sample file #1 for the DevHub tutorial.
+
+Drag this file onto a project, a type group, a sidebar project, or a Note card's
+"Linked files" field to see how DevHub pulls files in from your computer.

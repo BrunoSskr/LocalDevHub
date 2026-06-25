@@ -1,0 +1,619 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Button variants ─────────────────────────────────────────────── */
+
+@layer components {
+  /* Primary/danger fills route through --clr-btn-* tokens so every skin
+     supplies its own palette (skins.css). Border defaults to transparent;
+     skin 02 uses it for its ghost-style primary (inset shadow = no geometry
+     change in the filled skins). */
+  .btn-primary {
+    background-color: var(--clr-btn-primary-bg);
+    color: var(--clr-btn-primary-text);
+    box-shadow: inset 0 0 0 1px var(--clr-btn-primary-border);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--clr-btn-primary-bg-hover);
+  }
+  .btn-danger {
+    background-color: var(--clr-btn-danger-bg);
+    color: var(--clr-btn-danger-text);
+    box-shadow: inset 0 0 0 1px var(--clr-btn-danger-border);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background-color: var(--clr-btn-danger-bg-hover);
+  }
+  .btn-primary:disabled,
+  .btn-danger:disabled {
+    opacity: 0.5;
+  }
+  .btn-ghost {
+    @apply border border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-gray-100;
+  }
+
+  /* Underline tab strip (Watcher page). Label colour routes through tokens so
+     each skin follows its own convention; the active label is --text on every
+     skin except Terminal Pro, which lifts it to --accent (skins.css). Colour is
+     a class (not inline) so that skin override can win. */
+  .tabstrip-tab {
+    color: var(--clr-text-muted);
+  }
+  .tabstrip-tab:hover {
+    color: var(--clr-text-primary);
+  }
+  .tabstrip-tab[aria-selected='true'] {
+    color: var(--clr-text-primary);
+  }
+}
+
+/* ── SortableJS drag-and-drop ────────────────────────────────────── */
+
+/* Original slot in the list — make it invisible so the row appears removed */
+.type-dnd-ghost {
+  opacity: 0 !important;
+}
+
+/* Cursor-following clone — slightly elevated look */
+.type-dnd-drag {
+  opacity: 0.9 !important;
+  background: var(--clr-bg-surface) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 4px !important;
+  outline: 1px solid var(--clr-border-faint) !important;
+}
+
+/* ── Type group (ProjectPage) SortableJS ─────────────────────────── */
+
+/* Original slot — invisible so the gap appears empty */
+.type-group-ghost {
+  opacity: 0 !important;
+}
+
+/* Drag clone — show only the header, hide the resource list */
+.type-group-drag {
+  opacity: 0.9 !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.type-group-drag > div:last-child {
+  display: none !important;
+}
+
+/* While a group drag is in progress, collapse all items via CSS (no React re-renders) */
+.groups-dragging > [data-id] > div:last-child {
+  display: none !important;
+}
+
+/* ── Resource card SortableJS ────────────────────────────────────── */
+
+.resource-ghost {
+  opacity: 0 !important;
+}
+
+.resource-drag {
+  opacity: 0.9 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  outline: 1px solid var(--clr-border-faint) !important;
+}
+
+/* ── Group list (GroupView) SortableJS ───────────────────────────── */
+
+.group-list-ghost {
+  opacity: 0 !important;
+}
+
+.group-list-drag {
+  opacity: 0.9 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Collapse all group project lists while a group drag is in progress */
+.group-list-dragging > [data-id] > div > div:last-child {
+  display: none !important;
+}
+
+/* ── Sidebar project item SortableJS (cross-group drag) ─────────── */
+
+.sidebar-project-ghost {
+  visibility: hidden !important;   /* hide content but preserve height so items animate */
+  position: relative !important;
+}
+
+/* draw the drop-slot indicator on top without inheriting visibility:hidden */
+.sidebar-project-ghost::before {
+  content: '' !important;
+  visibility: visible !important;
+  position: absolute !important;
+  inset: 1px 3px !important;
+  border-radius: 2px !important;
+  background: color-mix(in srgb, var(--clr-accent-info) 10%, transparent) !important;
+  outline: 1px solid color-mix(in srgb, var(--clr-accent-info) 45%, transparent) !important;
+  outline-offset: -1px !important;
+}
+
+.sidebar-project-drag {
+  opacity: 0.15 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+  outline: 1px solid var(--clr-border-faint) !important;
+}
+
+/* ── All Tags > co-occurrence chips ─────────────────────────────── */
+
+.co-chip {
+  transition: border-color .13s, background .13s;
+}
+.co-chip:hover {
+  border-color: var(--chip-accent, var(--clr-border-faint)) !important;
+  background: var(--clr-bg-elevated) !important;
+}
+.co-chip:focus-visible {
+  outline: 2px solid var(--chip-accent, var(--clr-border-faint));
+  outline-offset: 1px;
+}
+
+/* ── Root height constraint ──────────────────────────────────────── */
+
+html, body, #root {
+  height: 100vh;
+  overflow: hidden;
+  /* Outer shell is darker than gray-900 panels so cards visually lift */
+  background-color: #0d1520;
+}
+
+body {
+  font-family: var(--font-family-base);
+}
+
+/* ── Count-badge digit tuning ────────────────────────────────────────
+   Geometry (flex centering, fixed heights) lives in CountBadge.tsx;
+   these tokens absorb font-specific drift and are overridden per skin
+   in skins.css. --badge-font-family is intentionally not defined here:
+   the component falls back to `inherit` (the skin body font).
+   -0.5px: measured ink-center offset of system-ui/Segoe UI digits at
+   11px/10px with line-height 1 (digits sit 0.5px below box center).
+   --badge-digit-nudge-sm falls back to --badge-digit-nudge. */
+:root {
+  --badge-digit-nudge: -0.5px;
+}
+
+/* ── Theme variables ─────────────────────────────────────────────── */
+
+:root,
+html.theme-dark,
+:not(html)[data-skin="default"] {
+  /* Matches tailwind.config.js gray-* — standard TW palette for cohesion */
+  --clr-bg-base:      #111827; /* gray-900 */
+  --clr-bg-surface:   #1f2937; /* gray-800 */
+  --clr-bg-elevated:  #374151; /* gray-700 */
+  --clr-border:       #374151; /* gray-700 */
+  --clr-border-faint: #4b5563; /* gray-600 */
+  --clr-text-primary: #e2e8f0; /* gray-100 */
+  --clr-text-secondary:#cbd5e1;/* gray-200 */
+  --clr-text-muted:   #94a3b8; /* gray-300 */
+  --clr-text-dim:     #8693a9; /* ≥4.5:1 on bg-surface (readability audit) */
+  /* Micro text — guaranteed ≥7:1 on surface/elevated/selected; use for ≤11px
+     and uppercase-tracked labels where small size demands AAA contrast */
+  --clr-text-micro:   #d8dde5;
+  /* Semantic panel variables */
+  --color-text-primary:   #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary:  #8693a9;
+  --color-border-tertiary:#374151;
+  /* Semantic accents */
+  --clr-accent-star:    #e6c233;
+  --clr-accent-attention:#d99441;
+  --clr-accent-warn:    #e0b13c;
+  --clr-accent-danger:  #f87171;
+  --clr-accent-info:    #60a5fa;
+  --clr-project-default:#3b82f6;
+  --clr-type-default:   #52708a; /* fallback when no resource type color is set */
+  --clr-status-active:  #4ade80; /* watcher active / healthy green */
+  --clr-bg-inset:       #26323f; /* deep dark inset surface (watcher panels) */
+  /* Interaction-state fills — use these for nav/list hover and selected states.
+     Selected is blue-shifted darker so it reads differently from hover. */
+  --clr-hover-bg:           #374151;  /* list-item hover fill */
+  --clr-selected-bg:        #2a364a;  /* list-item active/selected fill */
+  --clr-hover-bg-subtle:    color-mix(in srgb, var(--clr-hover-bg) 45%, transparent);
+  --clr-selected-bg-subtle: color-mix(in srgb, var(--clr-selected-bg) 60%, transparent);
+  /* Button tokens — primary/danger fills + labels, per-skin overrides in skins.css */
+  --clr-btn-primary-bg:        #2563eb;  /* blue-600 */
+  --clr-btn-primary-bg-hover:  #3b82f6;  /* blue-500 */
+  --clr-btn-primary-text:      #ffffff;
+  --clr-btn-primary-border:    transparent;
+  --clr-btn-danger-bg:         #dc2626;  /* red-600 */
+  --clr-btn-danger-bg-hover:   #ef4444;  /* red-500 */
+  --clr-btn-danger-text:       #ffffff;
+  --clr-btn-danger-border:     transparent;
+  /* Phase7-era semantic vars still referenced inline across the app */
+  --bg-elevated:    #1f2937;
+  --bg-hover:       #374151;
+  --bg-project-hdr: #1f2937;
+  --bg-project-sel: #111827;
+  --color-star:       #e6c233;
+  --color-star-off:   #69768f; /* ≥3:1 on surface — star state must be visible */
+  --color-error:      #f87171;
+  --color-error-bg:   #3b1a1a;
+  --color-attention:  #d99441;
+  --color-drop:       #60a5fa;
+  /* Scrollbar thumb — ≥3:1 against the page background per skin */
+  --clr-scrollbar:    #64718a;
+  /* Tag category accent colors — ≥7:1 on surface (used as ≤11px labels) */
+  --c-resource: #82b8fb;
+  --c-project:  #34d399;
+  --c-group:    #bfaafb;
+  --c-tag:      #3ddd77;
+  /* Dynamic chip text guard: chips mix their type/project color into the
+     skin's primary text at this ratio so 11px chip text stays ≥7:1.
+     Active chips use a translucent fill at --chip-active-tint. */
+  --chip-text-mix:    32%;
+  --chip-active-tint: 16%;
+  /* Font family — override per skin for serif/monospace themes */
+  --font-family-base: system-ui, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Border radius scale */
+  --border-radius-sm: 3px;   /* tags, badges, chips, small pills */
+  --border-radius-md: 4px;   /* buttons, inputs, panels */
+  --border-radius-lg: 6px;   /* modals, dropdowns, larger containers */
+  /* Card surfaces — section cards (see common/SectionCard) and modal cards.
+     Aliased to --border-radius-lg so each skin's larger-container radius
+     drives cards too; use this (never a hardcoded px) for any bordered
+     card/panel container. */
+  --card-radius:      var(--border-radius-lg);
+  /* Z-index scale — use these instead of arbitrary numbers */
+  --z-overlay:        40;    /* dropdowns, popovers (below modals) */
+  --z-modal:          50;    /* primary modals (ProjectForm, ResourceForm, ConfirmDialog…) */
+  --z-modal-nested:   70;    /* secondary modal opened from a modal (e.g. colour picker) */
+  --z-toast:          90;    /* copy/error notifications, always on top */
+  color-scheme: dark;
+}
+
+html.theme-light {
+  --clr-bg-base:      #ffffff;
+  --clr-bg-surface:   #f3f4f6; /* gray-100 */
+  --clr-bg-elevated:  #e5e7eb; /* gray-200 */
+  --clr-border:       #e5e7eb; /* gray-200 */
+  --clr-border-faint: #d1d5db; /* gray-300 */
+  --clr-text-primary: #111827; /* gray-900 */
+  --clr-text-secondary:#1f2937;/* gray-800 */
+  --clr-text-muted:   #4b5563; /* gray-600 */
+  --clr-text-dim:     #6b7280; /* gray-500 */
+  /* Semantic panel variables */
+  --color-text-primary:   #111827; /* gray-900 */
+  --color-text-secondary: #4b5563; /* gray-600 */
+  --color-text-tertiary:  #9ca3af; /* gray-400 */
+  --color-border-tertiary:#d1d5db; /* gray-300 */
+  /* Accents stay similar; star/warn slightly darkened for light bg readability */
+  --clr-accent-star:    #ca8a04; /* darker gold for light bg */
+  --clr-accent-attention:#a85a05; /* ≥4.5:1 on white (was #d97706, 3.3:1) */
+  --clr-accent-warn:    #b45309;
+  --clr-text-micro:     #444b54; /* ≥7:1 micro-text floor for light skins */
+  --clr-scrollbar:      #767f88;
+  /* Category accents readable on light surfaces (skins override per palette) */
+  --c-resource: #0550AE;
+  --c-project:  #14593d;
+  --c-group:    #5A2EC9;
+  --c-tag:      #155f2d;
+  --chip-text-mix:    30%;
+  --chip-active-tint: 30%;
+  --clr-accent-danger:  #dc2626;
+  --clr-accent-info:    #2563eb;
+  --clr-project-default:#1e6cb8;
+  --clr-type-default:   #3d5f73; /* #52708a darkened for light-bg contrast */
+  --clr-status-active:  #16a34a; /* darker green for light bg */
+  --clr-bg-inset:       #e9eef2; /* light equivalent of dark inset */
+  /* Phase7-era semantic vars for light theme */
+  --bg-elevated:    #e5e7eb;
+  --bg-hover:       #d1d5db;
+  --bg-project-hdr: #f3f4f6;
+  --bg-project-sel: #e5e7eb;
+  --color-star:       #ca8a04;
+  --color-star-off:   #9ca3af;
+  --color-error:      #dc2626;
+  --color-error-bg:   #fef2f2;
+  --color-attention:  #a85a05;
+  --color-drop:       #2563eb;
+  color-scheme: light;
+}
+
+/* ── Dark-theme overrides for low-contrast Tailwind utilities ─────
+   Mirrors the theme-light remap pattern. Fixes the readability-audit
+   failures shared by the dark skins (skin 02 re-overrides per palette):
+   - gray-500/600 text was 1.9:1 on panels (border colors used as text)
+   - gray-400 body text was 3.1:1
+   - micro/uppercase labels (≤11px) get the ≥7:1 micro color
+   - status badge text lifted to ≥7:1 on its tinted background          */
+
+html.theme-dark .text-gray-400 { color: #8e9bb0; }
+html.theme-dark .text-gray-500 { color: #8693a9; }
+html.theme-dark .text-gray-600 { color: #8693a9; }
+html.theme-dark .placeholder-gray-500::placeholder,
+html.theme-dark .placeholder-gray-600::placeholder { color: #8693a9; }
+
+html.theme-dark .text-micro.text-gray-400,
+html.theme-dark .text-micro.text-gray-500,
+html.theme-dark .text-micro.text-gray-600,
+html.theme-dark .uppercase.text-gray-400,
+html.theme-dark .uppercase.text-gray-500,
+html.theme-dark .uppercase.text-gray-600,
+html.theme-dark .text-\[10px\].text-gray-400,
+html.theme-dark .text-\[10px\].text-gray-500,
+html.theme-dark .text-\[10px\].text-gray-600,
+html.theme-dark .text-\[9px\].text-gray-400,
+html.theme-dark .text-\[9px\].text-gray-500,
+html.theme-dark .text-\[9px\].text-gray-600 { color: #d8dde5; }
+
+html.theme-dark .text-micro.text-red-400   { color: #fda4a4; }
+html.theme-dark .text-micro.text-amber-400 { color: #fcd34d; }
+html.theme-dark .text-micro.text-blue-300  { color: #b3d4fd; }
+
+/* Control borders (inputs, ghost buttons) ≥3:1 vs the input background */
+html.theme-dark .border-gray-600 { border-color: #64718a; }
+
+/* ── Light-theme overrides for hardcoded Tailwind gray utilities ── */
+
+html.theme-light .bg-gray-900 { background-color: #ffffff; }
+html.theme-light .bg-gray-800 { background-color: #f3f4f6; }
+html.theme-light .bg-gray-700 { background-color: #e5e7eb; }
+html.theme-light .bg-gray-900\/60,
+html.theme-light .bg-black\/60  { background-color: rgba(0,0,0,0.3); }
+
+html.theme-light .text-gray-100 { color: #111827; }
+html.theme-light .text-gray-200 { color: #1f2937; }
+html.theme-light .text-gray-300 { color: #374151; }
+html.theme-light .text-gray-400 { color: #4b5563; }
+html.theme-light .text-gray-500 { color: #6b7280; }
+
+html.theme-light .border-gray-700 { border-color: #e5e7eb; }
+html.theme-light .border-gray-600 { border-color: #d1d5db; }
+html.theme-light .border-gray-500 { border-color: #9ca3af; }
+
+html.theme-light .hover\:bg-gray-800:hover { background-color: #e5e7eb; }
+html.theme-light .hover\:bg-gray-700:hover { background-color: #d1d5db; }
+html.theme-light .hover\:bg-gray-600:hover { background-color: #d1d5db; }
+
+/* ── Custom titlebar drag regions ────────────────────────────────── */
+
+.titlebar-drag   { -webkit-app-region: drag; }
+.titlebar-nodrag { -webkit-app-region: no-drag; }
+
+/* ── Global border radius ────────────────────────────────────────── */
+
+button   { border-radius: var(--border-radius-md); }
+input    { border-radius: var(--border-radius-md); }
+textarea { border-radius: var(--border-radius-md); }
+
+/* ── Keyboard focus rings (Tab navigation) ───────────────────────── */
+/* Only shows for keyboard users (:focus-visible), not on click.       */
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--clr-accent-info);
+  outline-offset: 2px;
+}
+
+/* Inputs/textareas already light up via border-blue-400 on :focus;
+   skip the ring on them to avoid double-decoration. */
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* ── TipTap note editor ──────────────────────────────────────────── */
+
+.note-editor .ProseMirror {
+  outline: none;
+  line-height: 1.6;
+  color: #d1d5db; /* gray-300 */
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.note-editor-form .ProseMirror {
+  min-height: 200px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #e5e7eb; /* gray-200 */
+}
+
+/* Headings */
+.note-editor .ProseMirror h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  margin: 10px 0 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #374151;
+}
+.note-editor .ProseMirror h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  margin: 8px 0 3px;
+}
+
+/* Paragraphs */
+.note-editor .ProseMirror p { margin: 0 0 6px; }
+.note-editor .ProseMirror p:last-child { margin-bottom: 0; }
+
+/* Inline code */
+.note-editor .ProseMirror code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.82em;
+  background: #1f2937;
+  color: #93c5fd;
+  padding: 1px 4px;
+}
+
+/* Code block */
+.note-editor .ProseMirror pre {
+  background: #111827;
+  border: 1px solid #374151;
+  padding: 8px 10px;
+  margin: 6px 0;
+  overflow-x: auto;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.78em;
+  color: #d1fae5;
+  line-height: 1.5;
+}
+.note-editor .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Lists */
+.note-editor .ProseMirror ul,
+.note-editor .ProseMirror ol {
+  padding-left: 18px;
+  margin: 3px 0 6px;
+}
+.note-editor .ProseMirror ul { list-style: disc; }
+.note-editor .ProseMirror ol { list-style: decimal; }
+.note-editor .ProseMirror li { margin: 1px 0; }
+
+/* Strong / em */
+.note-editor .ProseMirror strong { color: #f3f4f6; font-weight: 600; }
+.note-editor .ProseMirror em { color: #d1d5db; }
+
+/* Links — non-clickable plain text (no navigation on click) */
+.note-editor .ProseMirror a {
+  pointer-events: none;
+  cursor: text;
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+/* Empty placeholder */
+.note-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--clr-text-dim); /* ≥4.5:1 in every skin (skins need no override) */
+  pointer-events: none;
+  height: 0;
+}
+
+/* ── Resource card sidebar-navigation highlight ────────────────── */
+
+@keyframes resource-card-highlight {
+  0%   { background-color: var(--rc-highlight-from); }
+  30%  { background-color: var(--rc-highlight-peak); }
+  100% { background-color: var(--rc-highlight-from); }
+}
+
+.resource-card-highlight {
+  animation: resource-card-highlight 600ms ease-out forwards;
+}
+
+/* ── Resource card drop flash (two slow pulses with smooth fade) ── */
+
+@keyframes resource-card-drop-flash {
+  0%   { background-color: var(--rc-highlight-from); }
+  18%  { background-color: var(--rc-highlight-peak); }
+  36%  { background-color: var(--rc-highlight-from); }
+  55%  { background-color: var(--rc-highlight-peak); }
+  73%  { background-color: var(--rc-highlight-from); }
+  100% { background-color: var(--rc-highlight-from); }
+}
+
+.resource-card-drop-flash {
+  animation: resource-card-drop-flash 1800ms ease-in-out forwards;
+}
+
+/* ── Metadata panel field-row flash overlay ─────────────────────── */
+
+@keyframes fieldFlash {
+  0%   { opacity: 0; }
+  50%  { opacity: 0.25; }
+  100% { opacity: 0; }
+}
+
+/* ── Grabbing cursor during SortableJS drag ─────────────────────── */
+
+body.grabbing-cursor,
+body.grabbing-cursor * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+/* ── Sidebar note-favourite star pulse during drag ─────────────── */
+
+@keyframes sidebar-star-pulse {
+  0%, 100% { transform: scale(1.0); }
+  50%       { transform: scale(1.3); }
+}
+
+/* ── Notification timer bar ──────────────────────────────────────── */
+
+@keyframes notification-timer {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+@keyframes notification-enter {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── Watcher pipeline card expand (opacity fade only, no height animation) ── */
+
+@keyframes watcher-card-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.watcher-card-body {
+  animation: watcher-card-fade 180ms ease-out;
+}
+
+/* ── Overlay search: tag chips revealed by row selection (opacity fade only,
+     no height animation) ── */
+
+@keyframes overlay-tag-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .resource-card-highlight,
+  .resource-card-highlight *,
+  .resource-card-drop-flash,
+  .resource-card-drop-flash * { animation: none !important; }
+}
+
+/* ── Slim custom scrollbars ──────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--clr-scrollbar, var(--clr-border-faint));
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-text-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

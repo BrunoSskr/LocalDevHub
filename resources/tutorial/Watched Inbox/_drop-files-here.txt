@@ -1,0 +1,6 @@
+This folder is watched by the DevHub tutorial.
+
+Drop any file into this folder and DevHub will automatically create a resource
+card for it in the "Watched Files" tutorial project, tagged "from-watcher".
+
+(You can delete this placeholder file — it is only here to create the folder.)

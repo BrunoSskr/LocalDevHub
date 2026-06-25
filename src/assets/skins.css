@@ -1,0 +1,728 @@
+/* =========================================================
+   DevHub · Skin Engine
+   Each block is scoped to html[data-skin="XX"].
+   Loaded after index.css so these rules win on equal
+   specificity (same selector weight, later source order).
+   Default skin has no rules — absence of data-skin IS the
+   default.
+   ========================================================= */
+
+/* ── Skin default: Slate ────────────────────────────────── */
+/* Dark-only · DevHub classic · system-ui · 3/4 px radii    */
+/* preview-only: html never gets data-skin="default"        */
+
+:not(html)[data-skin="default"] {
+  --clr-bg-base:                  #111827;
+  --clr-bg-surface:               #1f2937;
+  --clr-bg-elevated:              #374151;
+  --clr-border:                   #374151;
+  --clr-border-faint:             #4b5563;
+  --clr-text-primary:             #e2e8f0;
+  --clr-text-secondary:           #cbd5e1;
+  --clr-text-muted:               #94a3b8;
+  --clr-text-dim:                 #8693a9;
+  --clr-accent-info:              #60a5fa;
+  --clr-btn-primary-bg:           #2563eb;
+  --clr-btn-primary-bg-hover:     #3b82f6;
+  --clr-btn-primary-text:         #ffffff;
+  --clr-btn-primary-border:       transparent;
+  --clr-btn-danger-bg:            #dc2626;
+  --clr-btn-danger-bg-hover:      #ef4444;
+  --clr-btn-danger-text:          #ffffff;
+  --clr-btn-danger-border:        transparent;
+  --border-radius-sm:             3px;
+  --border-radius-md:             4px;
+  --font-family-base:             system-ui, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --skin-preview-overlay:         none;
+  --skin-preview-type-header-top: none;
+}
+
+/* ── Skin 02: Terminal Pro ──────────────────────────────── */
+/* Dark-only · Dracula palette · monospace · 2 px radii     */
+
+html[data-skin="02"], :not(html)[data-skin="02"] {
+  --clr-bg-base:          #21222C;
+  --clr-bg-surface:       #282A36;
+  --clr-bg-elevated:      #44475A;
+  --clr-border:           #44475A;
+  --clr-border-faint:     #363848;
+  --clr-text-primary:     #F8F8F2;
+  --clr-text-secondary:   #CFCFCF;
+  --clr-text-muted:       #9aa3c2;
+  --clr-text-dim:         #8f96b1;
+  --clr-text-micro:       #e4e6ee;
+  --clr-accent-star:      #FFB86C;
+  --clr-accent-danger:    #FF5555;
+  --clr-accent-info:      #BD93F9;
+  --color-text-primary:   #F8F8F2;
+  --color-text-secondary: #CFCFCF;
+  --color-text-tertiary:  #8f96b1;
+  --color-border-tertiary:#44475A;
+  --bg-elevated:          #332f47; /* selected-card fill — keeps gray-400 text ≥4.5:1 */
+  --bg-hover:             #44475A;
+  --bg-project-hdr:       #282A36;
+  --bg-project-sel:       #21222C;
+  --clr-hover-bg:         #44475A;
+  --clr-selected-bg:      #332f47; /* purple-shifted darker — distinct from hover */
+  --clr-bg-inset:         #1d1e26; /* Dracula-darker inset (was cool slate :root fallback) */
+  --clr-scrollbar:        #6a6e8c;
+  --c-resource:           #87bbfb;
+  --c-group:              #c1adfb;
+  --chip-text-mix:        32%;
+  --chip-active-tint:     16%;
+  /* Ghost-style primary per spec (tinted fill + accent text + border) */
+  --clr-btn-primary-bg:        rgba(124,58,237,.15);
+  --clr-btn-primary-bg-hover:  rgba(124,58,237,.25);
+  --clr-btn-primary-text:      #BD93F9;
+  --clr-btn-primary-border:    rgba(124,58,237,.4);
+  --clr-btn-danger-bg:         rgba(239,68,68,.12);
+  --clr-btn-danger-bg-hover:   rgba(239,68,68,.22);
+  --clr-btn-danger-text:       #FF7B7B; /* lifted from #FF5555 for 4.5:1 on tint */
+  --clr-btn-danger-border:     rgba(239,68,68,.3);
+  --color-star:           #FFB86C;
+  --color-star-off:       #73779a; /* ≥3:1 on surface */
+  --color-error:          #FF5555;
+  --color-error-bg:       #2D0C0C;
+  --border-radius-sm:     2px;
+  --border-radius-md:     3px;
+  --border-radius-lg:     4px;
+  --font-family-base:             Consolas, 'SF Mono', 'Fira Code', monospace;
+  --skin-preview-overlay:         none;
+  --skin-preview-type-header-top: none;
+}
+
+html[data-skin="02"],
+html[data-skin="02"] body,
+html[data-skin="02"] #root { background-color: #1E1F29; }
+
+html[data-skin="02"] .bg-gray-900 { background-color: #21222C; }
+html[data-skin="02"] .bg-gray-800 { background-color: #282A36; }
+html[data-skin="02"] .bg-gray-700 { background-color: #44475A; }
+html[data-skin="02"] .bg-gray-900\/60,
+html[data-skin="02"] .bg-black\/60  { background-color: rgba(0,0,0,0.5); }
+html[data-skin="02"] .text-gray-100 { color: #F8F8F2; }
+html[data-skin="02"] .text-gray-200 { color: #CFCFCF; }
+html[data-skin="02"] .text-gray-300 { color: #9aa3c2; }
+html[data-skin="02"] .text-gray-400 { color: #929bb8; }
+html[data-skin="02"] .text-gray-500 { color: #8f96b1; }
+html[data-skin="02"] .text-gray-600 { color: #8f96b1; }
+html[data-skin="02"] .placeholder-gray-500::placeholder,
+html[data-skin="02"] .placeholder-gray-600::placeholder { color: #8f96b1; }
+html[data-skin="02"] .border-gray-700 { border-color: #44475A; }
+html[data-skin="02"] .border-gray-600 { border-color: #6a6e8c; } /* control borders ≥3:1 */
+html[data-skin="02"] .border-gray-500 { border-color: #44475A; }
+
+/* Micro/uppercase labels ≥7:1; status badge text ≥7:1 on its tint */
+html[data-skin="02"] .text-micro.text-gray-400,
+html[data-skin="02"] .text-micro.text-gray-500,
+html[data-skin="02"] .text-micro.text-gray-600,
+html[data-skin="02"] .uppercase.text-gray-400,
+html[data-skin="02"] .uppercase.text-gray-500,
+html[data-skin="02"] .uppercase.text-gray-600,
+html[data-skin="02"] .text-\[10px\].text-gray-400,
+html[data-skin="02"] .text-\[10px\].text-gray-500,
+html[data-skin="02"] .text-\[10px\].text-gray-600,
+html[data-skin="02"] .text-\[9px\].text-gray-400,
+html[data-skin="02"] .text-\[9px\].text-gray-500,
+html[data-skin="02"] .text-\[9px\].text-gray-600 { color: #e4e6ee; }
+html[data-skin="02"] .text-micro.text-red-400   { color: #ffabab; }
+html[data-skin="02"] .text-micro.text-amber-400 { color: #fcd34d; }
+html[data-skin="02"] .text-micro.text-blue-300  { color: #d9c8fb; }
+html[data-skin="02"] .hover\:bg-gray-800:hover { background-color: #282A36; }
+html[data-skin="02"] .hover\:bg-gray-700:hover { background-color: #44475A; }
+html[data-skin="02"] .hover\:bg-gray-600:hover { background-color: #44475A; }
+
+/* Accent remaps — link-style buttons, selection rails, focus borders,
+   toggle/cursor/selected-chip state fills (Tailwind blue → Dracula lilac) */
+html[data-skin="02"] .text-blue-400,
+html[data-skin="02"] .text-blue-500 { color: #BD93F9; }
+html[data-skin="02"] .hover\:text-blue-400:hover { color: #BD93F9; }
+html[data-skin="02"] .hover\:text-blue-300:hover,
+html[data-skin="02"] .hover\:text-blue-200:hover { color: #D6BCFA; }
+html[data-skin="02"] .border-blue-400,
+html[data-skin="02"] .border-blue-500 { border-color: #BD93F9; }
+html[data-skin="02"] .hover\:border-blue-400:hover,
+html[data-skin="02"] .hover\:border-blue-500:hover,
+html[data-skin="02"] .hover\:border-blue-600:hover { border-color: #BD93F9; }
+html[data-skin="02"] .focus\:border-blue-400:focus,
+html[data-skin="02"] .focus\:border-blue-500:focus { border-color: #BD93F9; }
+html[data-skin="02"] .focus-within\:border-blue-400:focus-within { border-color: #BD93F9; }
+html[data-skin="02"] .bg-blue-500 { background-color: #BD93F9; }              /* settings toggle ON */
+html[data-skin="02"] .bg-blue-700 { background-color: rgba(124,58,237,.35); } /* suggestion cursor */
+html[data-skin="02"] .bg-blue-900,
+html[data-skin="02"] .bg-blue-900\/40.border-blue-500,
+html[data-skin="02"] .bg-blue-900\/50.border-blue-500 { background-color: rgba(124,58,237,.20); color: #BD93F9; }
+html[data-skin="02"] .border-blue-400.text-blue-300 { color: #BD93F9; }       /* ColorPicker active tab */
+/* Terminal Pro convention: active underline-tab label is accent, not --text */
+html[data-skin="02"] .tabstrip-tab[aria-selected="true"] { color: var(--clr-accent-info); }
+
+/* 6 px scrollbar for Terminal Pro */
+html[data-skin="02"] ::-webkit-scrollbar { width: 6px; height: 6px; }
+html[data-skin="02"] ::-webkit-scrollbar-thumb { border-radius: 2px; }
+
+/* Note editor */
+html[data-skin="02"] .note-editor .ProseMirror {
+  color: #CFCFCF;
+  font-family: Consolas, 'SF Mono', 'Fira Code', monospace;
+}
+html[data-skin="02"] .note-editor-form .ProseMirror { color: #F8F8F2; font-family: Consolas, 'SF Mono', 'Fira Code', monospace; }
+html[data-skin="02"] .note-editor .ProseMirror h2,
+html[data-skin="02"] .note-editor .ProseMirror h3 { color: #F8F8F2; border-bottom-color: #44475A; }
+html[data-skin="02"] .note-editor .ProseMirror strong { color: #F8F8F2; }
+html[data-skin="02"] .note-editor .ProseMirror em { color: #CFCFCF; }
+html[data-skin="02"] .note-editor .ProseMirror code { background: #282A36; }
+html[data-skin="02"] .note-editor .ProseMirror pre { background: #21222C; border-color: #44475A; }
+html[data-skin="02"] .note-editor .ProseMirror a { color: #BD93F9; }
+
+
+/* ── Skin 05: Editorial ─────────────────────────────────── */
+/* Light-only · Warm Paper palette · Georgia serif · ink btn */
+
+html[data-skin="05"], :not(html)[data-skin="05"] {
+  --clr-bg-base:          #F9F7F4;
+  --clr-bg-surface:       #FFFFFF;
+  --clr-bg-elevated:      #F2EDE6;
+  --clr-border:           #DDD8D0;
+  --clr-border-faint:     #E8E3DC;
+  --clr-text-primary:     #1C1713;
+  --clr-text-secondary:   #4A3E35;
+  --clr-text-muted:       #6B6056;
+  --clr-text-dim:         #776C61; /* warm gray, ≥4.5:1 on white/paper */
+  --clr-text-micro:       #4a423a;
+  --clr-accent-star:      #C8880A;
+  --clr-accent-danger:    #CC2929;
+  --clr-accent-info:      #B5451B;
+  --color-text-primary:   #1C1713;
+  --color-text-secondary: #6B6056;
+  --color-text-tertiary:  #776C61;
+  --clr-bg-inset:         #EFE9E0; /* warm inset (was cool gray theme-light fallback) */
+  --clr-status-active:    #1a5429;
+  --clr-scrollbar:        #9F8B70;
+  --c-resource:           #2A5A94; /* steel blue, warm-muted */
+  --c-project:            #2E5F44; /* sage green */
+  --c-group:              #5E4090; /* muted plum */
+  --c-tag:                #265c2c;
+  --chip-text-mix:        32%;
+  --color-border-tertiary:#DDD8D0;
+  --bg-elevated:          #F2EDE6;
+  --bg-hover:             #F2EDE6;
+  --bg-project-hdr:       #FFFFFF;
+  --bg-project-sel:       #F9F7F4;
+  /* Hover emphasis (Rev: candidate B) — deeper warm tans; subtle variants
+     are explicit solids because the 45%/60% transparent mix of the old
+     near-white hover was imperceptible over white/cream surfaces */
+  --clr-hover-bg:            #EDE5D8;
+  --clr-selected-bg:         #D8C8AA; /* deepened: selected fill carries selection alone (accent bar removed) — ≥1.2:1 vs hover */
+  --clr-hover-bg-subtle:     #E6DCCB;
+  --clr-selected-bg-subtle:  #DFD3BE;
+  /* Warm ink primary (was a .btn-primary class override) */
+  --clr-btn-primary-bg:        #1C1713;
+  --clr-btn-primary-bg-hover:  #4A3E35;
+  --clr-btn-primary-text:      #FFFFFF;
+  --clr-btn-primary-border:    transparent;
+  --clr-btn-danger-bg:         #CC2929;
+  --clr-btn-danger-bg-hover:   #B22222;
+  --clr-btn-danger-text:       #FFFFFF;
+  --clr-btn-danger-border:     transparent;
+  --color-star:           #C8880A;
+  --color-star-off:       #9A8568; /* ≥3:1 on white — star state must be visible */
+  --color-error:          #CC2929;
+  --color-error-bg:       #FFF0EE;
+  --border-radius-sm:     3px;
+  --border-radius-md:     4px;
+  --border-radius-lg:     4px;
+  --font-family-base:     Georgia, Cambria, 'Times New Roman', serif;
+  --skin-preview-type-header-top: 4px solid var(--clr-accent-info);
+  --skin-preview-overlay:         none;
+}
+
+html[data-skin="05"],
+html[data-skin="05"] body,
+html[data-skin="05"] #root { background-color: #F9F7F4; }
+
+html[data-skin="05"] .bg-gray-900 { background-color: #F9F7F4; }
+html[data-skin="05"] .bg-gray-800 { background-color: #FFFFFF; }
+html[data-skin="05"] .bg-gray-700 { background-color: #F2EDE6; }
+html[data-skin="05"] .bg-gray-900\/60,
+html[data-skin="05"] .bg-black\/60  { background-color: rgba(0,0,0,0.2); }
+html[data-skin="05"] .text-gray-100 { color: #1C1713; }
+html[data-skin="05"] .text-gray-200 { color: #4A3E35; }
+html[data-skin="05"] .text-gray-300 { color: #6B6056; }
+html[data-skin="05"] .text-gray-400 { color: #71665B; }
+html[data-skin="05"] .text-gray-500 { color: #776C61; }
+html[data-skin="05"] .text-gray-600 { color: #776C61; }
+html[data-skin="05"] .placeholder-gray-500::placeholder,
+html[data-skin="05"] .placeholder-gray-600::placeholder { color: #776C61; }
+html[data-skin="05"] .border-gray-700 { border-color: #DDD8D0; }
+html[data-skin="05"] .border-gray-600 { border-color: #9F8B70; } /* control borders ≥3:1 */
+html[data-skin="05"] .border-gray-500 { border-color: #C8C3BC; }
+
+/* Micro/uppercase labels ≥7:1; status badges re-tinted for warm paper */
+html[data-skin="05"] .text-micro.text-gray-400,
+html[data-skin="05"] .text-micro.text-gray-500,
+html[data-skin="05"] .text-micro.text-gray-600,
+html[data-skin="05"] .uppercase.text-gray-400,
+html[data-skin="05"] .uppercase.text-gray-500,
+html[data-skin="05"] .uppercase.text-gray-600,
+html[data-skin="05"] .text-\[10px\].text-gray-400,
+html[data-skin="05"] .text-\[10px\].text-gray-500,
+html[data-skin="05"] .text-\[10px\].text-gray-600,
+html[data-skin="05"] .text-\[9px\].text-gray-400,
+html[data-skin="05"] .text-\[9px\].text-gray-500,
+html[data-skin="05"] .text-\[9px\].text-gray-600 { color: #4a423a; }
+html[data-skin="05"] .text-red-400   { color: #9e1818; }
+html[data-skin="05"] .bg-red-900\/30 { background-color: #FFF0EE; }
+html[data-skin="05"] .border-red-700\/50 { border-color: #EFC5BD; }
+html[data-skin="05"] .text-amber-400   { color: #6a3e06; }
+html[data-skin="05"] .bg-amber-900\/30 { background-color: #F5E9D0; }
+html[data-skin="05"] .border-amber-700\/50 { border-color: #E3CD9E; }
+html[data-skin="05"] .text-blue-300   { color: #8a3414; }
+html[data-skin="05"] .bg-blue-900\/30 { background-color: rgba(181,69,27,.10); }
+html[data-skin="05"] .border-blue-700\/50 { border-color: rgba(181,69,27,.35); }
+html[data-skin="05"] .text-green-400 { color: #1d7a40; }
+
+/* Long-tail accent utilities (shortcut chips, pinned dots, modal badges, hovers) */
+html[data-skin="05"] .text-red-300 { color: #9e1818; }
+html[data-skin="05"] .text-red-500,
+html[data-skin="05"] .text-red-600 { color: #CC2929; }
+html[data-skin="05"] .hover\:text-red-400:hover,
+html[data-skin="05"] .hover\:text-red-300:hover { color: #9e1818; }
+html[data-skin="05"] .text-green-300,
+html[data-skin="05"] .text-emerald-400 { color: #1d7a40; }
+html[data-skin="05"] .hover\:text-green-400:hover,
+html[data-skin="05"] .hover\:text-green-300:hover { color: #1d7a40; }
+html[data-skin="05"] .text-amber-300,
+html[data-skin="05"] .text-yellow-400 { color: #6a3e06; }
+html[data-skin="05"] .text-yellow-500\/60 { color: #C8880A; }
+html[data-skin="05"] .bg-amber-900\/50 { background-color: #F5E9D0; }
+html[data-skin="05"] .border-amber-700 { border-color: #E3CD9E; }
+html[data-skin="05"] .text-blue-200 { color: #8a3414; }
+html[data-skin="05"] .bg-blue-900\/70 { background-color: rgba(181,69,27,.10); }
+html[data-skin="05"] .border-blue-700\/70 { border-color: rgba(181,69,27,.35); }
+html[data-skin="05"] .text-purple-200,
+html[data-skin="05"] .text-violet-400 { color: #5E4090; }
+html[data-skin="05"] .bg-purple-900,
+html[data-skin="05"] .bg-purple-900\/70 { background-color: color-mix(in srgb, #5E4090 12%, transparent); }
+html[data-skin="05"] .border-purple-500,
+html[data-skin="05"] .border-purple-700\/70 { border-color: color-mix(in srgb, #5E4090 40%, transparent); }
+html[data-skin="05"] .hover\:bg-gray-800:hover { background-color: #F2EDE6; }
+html[data-skin="05"] .hover\:bg-gray-700:hover { background-color: #F2EDE6; }
+html[data-skin="05"] .hover\:bg-gray-600:hover { background-color: #F2EDE6; }
+
+/* Accent remaps — link-style buttons, selection rails, focus borders,
+   toggle/cursor/selected-chip state fills (Tailwind blue → Warm Paper rust) */
+html[data-skin="05"] .text-blue-400,
+html[data-skin="05"] .text-blue-500 { color: #B5451B; }
+html[data-skin="05"] .hover\:text-blue-400:hover { color: #B5451B; }
+html[data-skin="05"] .hover\:text-blue-300:hover,
+html[data-skin="05"] .hover\:text-blue-200:hover { color: #9A3A16; }
+html[data-skin="05"] .border-blue-400,
+html[data-skin="05"] .border-blue-500 { border-color: #B5451B; }
+html[data-skin="05"] .hover\:border-blue-400:hover,
+html[data-skin="05"] .hover\:border-blue-500:hover,
+html[data-skin="05"] .hover\:border-blue-600:hover { border-color: #B5451B; }
+html[data-skin="05"] .focus\:border-blue-400:focus,
+html[data-skin="05"] .focus\:border-blue-500:focus { border-color: #B5451B; }
+html[data-skin="05"] .focus-within\:border-blue-400:focus-within { border-color: #B5451B; }
+html[data-skin="05"] .bg-blue-500 { background-color: #B5451B; }   /* settings toggle ON */
+html[data-skin="05"] .bg-blue-700 { background-color: #B5451B; }   /* suggestion cursor (white text: 5.48:1) */
+html[data-skin="05"] .bg-blue-900,
+html[data-skin="05"] .bg-blue-900\/40.border-blue-500,
+html[data-skin="05"] .bg-blue-900\/50.border-blue-500 { background-color: rgba(181,69,27,.10); color: #B5451B; }
+html[data-skin="05"] .border-blue-400.text-blue-300 { color: #B5451B; }  /* ColorPicker active tab */
+
+/* Page banner editorial rule */
+html[data-skin="05"] .devhub-page-banner { border-bottom-width: 3px; border-bottom-color: #1C1713; }
+
+/* Type group top border (editorial section band) */
+html[data-skin="05"] .type-group-handle {
+  border-top: 4px solid var(--type-color, var(--clr-border)) !important;
+}
+
+/* Note editor */
+html[data-skin="05"] .note-editor .ProseMirror { color: #4A3E35; }
+html[data-skin="05"] .note-editor-form .ProseMirror { color: #1C1713; }
+html[data-skin="05"] .note-editor .ProseMirror h2,
+html[data-skin="05"] .note-editor .ProseMirror h3 { color: #1C1713; border-bottom-color: #DDD8D0; }
+html[data-skin="05"] .note-editor .ProseMirror strong { color: #1C1713; }
+html[data-skin="05"] .note-editor .ProseMirror em { color: #4A3E35; }
+html[data-skin="05"] .note-editor .ProseMirror code { background: #F2EDE6; color: #B5451B; font-family: Consolas, monospace; }
+html[data-skin="05"] .note-editor .ProseMirror pre { background: #F9F7F4; border-color: #DDD8D0; color: #4A3E35; font-family: Consolas, monospace; }
+html[data-skin="05"] .note-editor .ProseMirror a { color: #B5451B; }
+
+
+/* ── Skin 08: Clean White ───────────────────────────────── */
+/* Light-only · GitHub Light palette · visible borders · pills */
+
+html[data-skin="08"], :not(html)[data-skin="08"] {
+  --clr-bg-base:          #FFFFFF;
+  --clr-bg-surface:       #F6F8FA;
+  --clr-bg-elevated:      #EFF2F5;
+  --clr-border:           #D0D7DE; /* GitHub default border — structure carrier */
+  --clr-border-faint:     #DFE5EC;
+  --clr-text-primary:     #1F2328;
+  --clr-text-secondary:   #454E58;
+  --clr-text-muted:       #59636D;
+  --clr-text-dim:         #69737e; /* was #BFC5CC (1.6:1) — readability audit */
+  --clr-text-micro:       #3f474f;
+  --clr-accent-star:      #9A6700;
+  --clr-accent-danger:    #CF222E;
+  --clr-accent-info:      #0969DA;
+  --color-text-primary:   #1F2328;
+  --color-text-secondary: #59636D;
+  --color-text-tertiary:  #69737e;
+  --color-border-tertiary:#D8DEE4;
+  --bg-elevated:          #EFF2F5;
+  --bg-hover:             #EFF2F5;
+  --bg-project-hdr:       #F6F8FA;
+  --bg-project-sel:       #FFFFFF;
+  /* Hover/selected were both #EFF2F5 (1.07:1 vs white — invisible, and
+     selection indistinguishable from hover). Now layered + distinct. */
+  --clr-hover-bg:           #E9EDF1;
+  --clr-selected-bg:        #C6D2E0; /* deepened: selected fill carries selection alone (accent bar removed) — ≥1.2:1 vs hover */
+  --clr-hover-bg-subtle:    #E9EDF2;
+  --clr-selected-bg-subtle: #E2E8EE;
+  --clr-bg-inset:           #E6EBF0;
+  --clr-status-active:      #0b5723;
+  --clr-scrollbar:          #8C959F;
+  --chip-text-mix:          28%;
+  --clr-btn-primary-bg:        #0969DA;
+  --clr-btn-primary-bg-hover:  #0860CA;
+  --clr-btn-primary-text:      #FFFFFF;
+  --clr-btn-primary-border:    transparent;
+  --clr-btn-danger-bg:         #CF222E;
+  --clr-btn-danger-bg-hover:   #A40E26;
+  --clr-btn-danger-text:       #FFFFFF;
+  --clr-btn-danger-border:     transparent;
+  --color-star:           #9A6700;
+  --color-star-off:       #848D97; /* ≥3:1 on panel — star state must be visible */
+  --color-error:          #CF222E;
+  --color-error-bg:       #FFEBE9;
+  --border-radius-sm:     10px;
+  --border-radius-md:     6px;
+  --border-radius-lg:     6px;
+  /* Hover uses shadow instead of fill */
+  --rc-card-hover-bg:             transparent;
+  --font-family-base:             system-ui, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --skin-preview-overlay:         none;
+  --skin-preview-type-header-top: none;
+}
+
+html[data-skin="08"],
+html[data-skin="08"] body,
+html[data-skin="08"] #root { background-color: #FFFFFF; }
+
+html[data-skin="08"] .bg-gray-900 { background-color: #FFFFFF; }
+html[data-skin="08"] .bg-gray-800 { background-color: #F6F8FA; }
+html[data-skin="08"] .bg-gray-700 { background-color: #EFF2F5; }
+html[data-skin="08"] .bg-gray-900\/60,
+html[data-skin="08"] .bg-black\/60  { background-color: rgba(0,0,0,0.15); }
+html[data-skin="08"] .text-gray-100 { color: #1F2328; }
+html[data-skin="08"] .text-gray-200 { color: #424B55; }
+html[data-skin="08"] .text-gray-300 { color: #454E58; }
+html[data-skin="08"] .text-gray-400 { color: #59636D; }
+html[data-skin="08"] .text-gray-500 { color: #69737e; }
+html[data-skin="08"] .text-gray-600 { color: #69737e; }
+html[data-skin="08"] .placeholder-gray-500::placeholder,
+html[data-skin="08"] .placeholder-gray-600::placeholder { color: #69737e; }
+html[data-skin="08"] .border-gray-700 { border-color: #D0D7DE; }
+html[data-skin="08"] .border-gray-600 { border-color: #8C959F; } /* GitHub input border, 3:1 on white */
+html[data-skin="08"] .border-gray-500 { border-color: #D0D7DE; }
+
+/* Micro/uppercase labels ≥7:1; status badges in GitHub Light idiom */
+html[data-skin="08"] .text-micro.text-gray-400,
+html[data-skin="08"] .text-micro.text-gray-500,
+html[data-skin="08"] .text-micro.text-gray-600,
+html[data-skin="08"] .uppercase.text-gray-400,
+html[data-skin="08"] .uppercase.text-gray-500,
+html[data-skin="08"] .uppercase.text-gray-600,
+html[data-skin="08"] .text-\[10px\].text-gray-400,
+html[data-skin="08"] .text-\[10px\].text-gray-500,
+html[data-skin="08"] .text-\[10px\].text-gray-600,
+html[data-skin="08"] .text-\[9px\].text-gray-400,
+html[data-skin="08"] .text-\[9px\].text-gray-500,
+html[data-skin="08"] .text-\[9px\].text-gray-600 { color: #3f474f; }
+html[data-skin="08"] .text-red-400   { color: #97101f; }
+html[data-skin="08"] .bg-red-900\/30 { background-color: #FFEBE9; }
+html[data-skin="08"] .border-red-700\/50 { border-color: #F0C0BC; }
+html[data-skin="08"] .text-amber-400   { color: #704700; }
+html[data-skin="08"] .bg-amber-900\/30 { background-color: #FFF3D1; }
+html[data-skin="08"] .border-amber-700\/50 { border-color: #EFDCA9; }
+html[data-skin="08"] .text-blue-300   { color: #054f9e; }
+html[data-skin="08"] .bg-blue-900\/30 { background-color: #DDF4FF; }
+html[data-skin="08"] .border-blue-700\/50 { border-color: #B6E3FF; }
+html[data-skin="08"] .text-green-400 { color: #1A7F37; }
+
+/* Long-tail accent utilities (shortcut chips, pinned dots, modal badges, hovers) */
+html[data-skin="08"] .text-red-300 { color: #97101f; }
+html[data-skin="08"] .text-red-500,
+html[data-skin="08"] .text-red-600 { color: #CF222E; }
+html[data-skin="08"] .hover\:text-red-400:hover,
+html[data-skin="08"] .hover\:text-red-300:hover { color: #97101f; }
+html[data-skin="08"] .text-green-300,
+html[data-skin="08"] .text-emerald-400 { color: #1A7F37; }
+html[data-skin="08"] .hover\:text-green-400:hover,
+html[data-skin="08"] .hover\:text-green-300:hover { color: #1A7F37; }
+html[data-skin="08"] .text-amber-300,
+html[data-skin="08"] .text-yellow-400 { color: #704700; }
+html[data-skin="08"] .text-yellow-500\/60 { color: #9A6700; }
+html[data-skin="08"] .bg-amber-900\/50 { background-color: #FFF3D1; }
+html[data-skin="08"] .border-amber-700 { border-color: #EFDCA9; }
+html[data-skin="08"] .text-blue-200 { color: #054f9e; }
+html[data-skin="08"] .bg-blue-900\/70 { background-color: #DDF4FF; }
+html[data-skin="08"] .border-blue-700\/70 { border-color: #B6E3FF; }
+html[data-skin="08"] .text-purple-200,
+html[data-skin="08"] .text-violet-400 { color: #5A2EC9; }
+html[data-skin="08"] .bg-purple-900,
+html[data-skin="08"] .bg-purple-900\/70 { background-color: color-mix(in srgb, #5A2EC9 10%, transparent); }
+html[data-skin="08"] .border-purple-500,
+html[data-skin="08"] .border-purple-700\/70 { border-color: color-mix(in srgb, #5A2EC9 40%, transparent); }
+html[data-skin="08"] .hover\:bg-gray-800:hover { background-color: #F6F8FA; }
+html[data-skin="08"] .hover\:bg-gray-700:hover { background-color: #EFF2F5; }
+html[data-skin="08"] .hover\:bg-gray-600:hover { background-color: #EFF2F5; }
+
+/* Accent remaps — link-style buttons, selection rails, focus borders,
+   toggle/cursor/selected-chip state fills (Tailwind blue → GitHub blue) */
+html[data-skin="08"] .text-blue-400,
+html[data-skin="08"] .text-blue-500 { color: #0969DA; }
+html[data-skin="08"] .hover\:text-blue-400:hover { color: #0969DA; }
+html[data-skin="08"] .hover\:text-blue-300:hover,
+html[data-skin="08"] .hover\:text-blue-200:hover { color: #0860CA; }
+html[data-skin="08"] .border-blue-400,
+html[data-skin="08"] .border-blue-500 { border-color: #0969DA; }
+html[data-skin="08"] .hover\:border-blue-400:hover,
+html[data-skin="08"] .hover\:border-blue-500:hover,
+html[data-skin="08"] .hover\:border-blue-600:hover { border-color: #0969DA; }
+html[data-skin="08"] .focus\:border-blue-400:focus,
+html[data-skin="08"] .focus\:border-blue-500:focus { border-color: #0969DA; }
+html[data-skin="08"] .focus-within\:border-blue-400:focus-within { border-color: #0969DA; }
+html[data-skin="08"] .bg-blue-500 { background-color: #0969DA; }   /* settings toggle ON */
+html[data-skin="08"] .bg-blue-700 { background-color: #0969DA; }   /* suggestion cursor (white text: 5.19:1) */
+html[data-skin="08"] .bg-blue-900,
+html[data-skin="08"] .bg-blue-900\/40.border-blue-500,
+html[data-skin="08"] .bg-blue-900\/50.border-blue-500 { background-color: rgba(9,105,218,.08); color: #0969DA; }
+html[data-skin="08"] .border-blue-400.text-blue-300 { color: #0969DA; }  /* ColorPicker active tab */
+
+/* Hover shadow on resource cards instead of fill */
+html[data-skin="08"] .resource-card:hover {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px #D8DEE4;
+}
+
+/* Note editor */
+html[data-skin="08"] .note-editor .ProseMirror { color: #57606A; }
+html[data-skin="08"] .note-editor-form .ProseMirror { color: #1F2328; }
+html[data-skin="08"] .note-editor .ProseMirror h2,
+html[data-skin="08"] .note-editor .ProseMirror h3 { color: #1F2328; border-bottom-color: #D8DEE4; }
+html[data-skin="08"] .note-editor .ProseMirror strong { color: #1F2328; }
+html[data-skin="08"] .note-editor .ProseMirror em { color: #57606A; }
+html[data-skin="08"] .note-editor .ProseMirror code { background: #EFF2F5; color: #0969DA; }
+html[data-skin="08"] .note-editor .ProseMirror pre { background: #F6F8FA; border-color: #D8DEE4; color: #57606A; }
+html[data-skin="08"] .note-editor .ProseMirror a { color: #0969DA; }
+
+
+/* ── Skin 14: Notebook ──────────────────────────────────── */
+/* Light-only · warm sepia parchment · serif · offset shadow */
+
+html[data-skin="14"], :not(html)[data-skin="14"] {
+  --clr-bg-base:          #E8E0D0;
+  --clr-bg-surface:       #F5EDD8;
+  --clr-bg-elevated:      #ECE1C4;
+  --clr-border:           #B8956A;
+  --clr-border-faint:     #CDBE9C; /* solid sepia (was 6% blue alpha — invisible) */
+  --clr-text-primary:     #2C1A0E;
+  --clr-text-secondary:   #4A2E15;
+  --clr-text-muted:       #6D4F2D;
+  --clr-text-dim:         #7b5d39; /* was #B8956A (2.4:1) — readability audit */
+  --clr-text-micro:       #4a361d;
+  --clr-accent-star:      #B8860B;
+  --clr-accent-danger:    #B91C1C;
+  --clr-accent-info:      #5C4A2A;
+  --color-text-primary:   #2C1A0E;
+  --color-text-secondary: #6D4F2D;
+  --color-text-tertiary:  #7b5d39;
+  --clr-bg-inset:         #E6DABA; /* warm sepia inset (was cool gray fallback) */
+  --clr-accent-warn:      #9d4a08; /* theme-light value is 4.3:1 on parchment */
+  --clr-accent-attention: #964607;
+  --color-attention:      #964607;
+  --clr-status-active:    #184a22;
+  --clr-scrollbar:        #8a6a3c;
+  --c-resource:           #1E4B7E; /* ink blue */
+  --c-project:            #1F5238; /* ink green */
+  --c-group:              #533585; /* ink violet */
+  --c-tag:                #22592e;
+  --chip-text-mix:        26%;
+  --color-border-tertiary:#B8956A;
+  --bg-elevated:          #EDE3C8;
+  --bg-hover:             #EDE3C8;
+  --bg-project-hdr:       #F5EDD8;
+  --bg-project-sel:       #E8E0D0;
+  /* Hover emphasis (Rev: candidate B) — deeper sepia; subtle variants are
+     explicit solids because the old hover fill was near-identical to the
+     base parchment (settings-nav hover measured ΔL* 0.3 — invisible) */
+  --clr-hover-bg:            #E5D7B4;
+  --clr-selected-bg:         #CFB87F; /* deepened: selected fill carries selection alone (accent bar removed) — ≥1.2:1 vs hover */
+  --clr-hover-bg-subtle:     #E2D3AE;
+  --clr-selected-bg-subtle:  #DACBA2;
+  /* Dark-brown ink primary per spec */
+  --clr-btn-primary-bg:        #2C1A0E;
+  --clr-btn-primary-bg-hover:  #4A2E15;
+  --clr-btn-primary-text:      #F5EDD8;
+  --clr-btn-primary-border:    transparent;
+  --clr-btn-danger-bg:         #B91C1C;
+  --clr-btn-danger-bg-hover:   #991B1B;
+  --clr-btn-danger-text:       #FFFFFF;
+  --clr-btn-danger-border:     transparent;
+  --color-star:           #B8860B;
+  --color-star-off:       #9B7340; /* ≥3:1 on parchment */
+  --color-error:          #B91C1C;
+  --color-error-bg:       #FDECEA;
+  --border-radius-sm:     2px;
+  --border-radius-md:     3px;
+  --border-radius-lg:     4px;
+  --font-family-base:     Georgia, Palatino, 'Palatino Linotype', serif;
+  --skin-preview-overlay:         repeating-linear-gradient(180deg, transparent, transparent 23px, rgba(0,0,150,0.04) 24px);
+  --skin-preview-type-header-top: none;
+}
+
+html[data-skin="14"],
+html[data-skin="14"] body,
+html[data-skin="14"] #root { background-color: #D4C9B0; }
+
+html[data-skin="14"] .bg-gray-900 { background-color: #E8E0D0; }
+html[data-skin="14"] .bg-gray-800 { background-color: #F5EDD8; }
+html[data-skin="14"] .bg-gray-700 { background-color: #EDE3C8; }
+html[data-skin="14"] .bg-gray-900\/60,
+html[data-skin="14"] .bg-black\/60  { background-color: rgba(44,26,14,0.3); }
+html[data-skin="14"] .text-gray-100 { color: #2C1A0E; }
+html[data-skin="14"] .text-gray-200 { color: #3D2410; }
+html[data-skin="14"] .text-gray-300 { color: #4A2E15; }
+html[data-skin="14"] .text-gray-400 { color: #6D4F2D; }
+html[data-skin="14"] .text-gray-500 { color: #7b5d39; }
+html[data-skin="14"] .text-gray-600 { color: #7b5d39; }
+html[data-skin="14"] .placeholder-gray-500::placeholder,
+html[data-skin="14"] .placeholder-gray-600::placeholder { color: #7b5d39; }
+html[data-skin="14"] .border-gray-700 { border-color: #B8956A; }
+html[data-skin="14"] .border-gray-600 { border-color: #9E7740; } /* control borders ≥3:1 */
+html[data-skin="14"] .border-gray-500 { border-color: #D4B890; }
+
+/* Micro/uppercase labels ≥7:1; status badges in sepia-ink idiom */
+html[data-skin="14"] .text-micro.text-gray-400,
+html[data-skin="14"] .text-micro.text-gray-500,
+html[data-skin="14"] .text-micro.text-gray-600,
+html[data-skin="14"] .uppercase.text-gray-400,
+html[data-skin="14"] .uppercase.text-gray-500,
+html[data-skin="14"] .uppercase.text-gray-600,
+html[data-skin="14"] .text-\[10px\].text-gray-400,
+html[data-skin="14"] .text-\[10px\].text-gray-500,
+html[data-skin="14"] .text-\[10px\].text-gray-600,
+html[data-skin="14"] .text-\[9px\].text-gray-400,
+html[data-skin="14"] .text-\[9px\].text-gray-500,
+html[data-skin="14"] .text-\[9px\].text-gray-600 { color: #4a361d; }
+html[data-skin="14"] .text-red-400   { color: #9c1414; }
+html[data-skin="14"] .bg-red-900\/30 { background-color: #FDECEA; }
+html[data-skin="14"] .border-red-700\/50 { border-color: #E5BCAE; }
+html[data-skin="14"] .text-amber-400   { color: #654003; }
+html[data-skin="14"] .bg-amber-900\/30 { background-color: #F2E2B8; }
+html[data-skin="14"] .border-amber-700\/50 { border-color: #DCC68C; }
+html[data-skin="14"] .text-blue-300   { color: #4e3d1b; }
+html[data-skin="14"] .bg-blue-900\/30 { background-color: rgba(92,74,42,.14); }
+html[data-skin="14"] .border-blue-700\/50 { border-color: rgba(92,74,42,.4); }
+html[data-skin="14"] .text-green-400 { color: #1d6332; }
+
+/* Long-tail accent utilities (shortcut chips, pinned dots, modal badges, hovers) */
+html[data-skin="14"] .text-red-300 { color: #9c1414; }
+html[data-skin="14"] .text-red-500,
+html[data-skin="14"] .text-red-600 { color: #B91C1C; }
+html[data-skin="14"] .hover\:text-red-400:hover,
+html[data-skin="14"] .hover\:text-red-300:hover { color: #9c1414; }
+html[data-skin="14"] .text-green-300,
+html[data-skin="14"] .text-emerald-400 { color: #1d6332; }
+html[data-skin="14"] .hover\:text-green-400:hover,
+html[data-skin="14"] .hover\:text-green-300:hover { color: #1d6332; }
+html[data-skin="14"] .text-amber-300,
+html[data-skin="14"] .text-yellow-400 { color: #654003; }
+html[data-skin="14"] .text-yellow-500\/60 { color: #8a6508; }
+html[data-skin="14"] .bg-amber-900\/50 { background-color: #F2E2B8; }
+html[data-skin="14"] .border-amber-700 { border-color: #DCC68C; }
+html[data-skin="14"] .text-blue-200 { color: #4e3d1b; }
+html[data-skin="14"] .bg-blue-900\/70 { background-color: rgba(92,74,42,.14); }
+html[data-skin="14"] .border-blue-700\/70 { border-color: rgba(92,74,42,.4); }
+html[data-skin="14"] .text-purple-200,
+html[data-skin="14"] .text-violet-400 { color: #533585; }
+html[data-skin="14"] .bg-purple-900,
+html[data-skin="14"] .bg-purple-900\/70 { background-color: color-mix(in srgb, #533585 12%, transparent); }
+html[data-skin="14"] .border-purple-500,
+html[data-skin="14"] .border-purple-700\/70 { border-color: color-mix(in srgb, #533585 40%, transparent); }
+html[data-skin="14"] .hover\:bg-gray-800:hover { background-color: #EDE3C8; }
+html[data-skin="14"] .hover\:bg-gray-700:hover { background-color: #E3D9C0; }
+html[data-skin="14"] .hover\:bg-gray-600:hover { background-color: #E3D9C0; }
+
+/* Accent remaps — link-style buttons, selection rails, focus borders,
+   toggle/cursor/selected-chip state fills (Tailwind blue → notebook brown) */
+html[data-skin="14"] .text-blue-400,
+html[data-skin="14"] .text-blue-500 { color: #5C4A2A; }
+html[data-skin="14"] .hover\:text-blue-400:hover { color: #5C4A2A; }
+html[data-skin="14"] .hover\:text-blue-300:hover,
+html[data-skin="14"] .hover\:text-blue-200:hover { color: #45371D; }
+html[data-skin="14"] .border-blue-400,
+html[data-skin="14"] .border-blue-500 { border-color: #5C4A2A; }
+html[data-skin="14"] .hover\:border-blue-400:hover,
+html[data-skin="14"] .hover\:border-blue-500:hover,
+html[data-skin="14"] .hover\:border-blue-600:hover { border-color: #5C4A2A; }
+html[data-skin="14"] .focus\:border-blue-400:focus,
+html[data-skin="14"] .focus\:border-blue-500:focus { border-color: #5C4A2A; }
+html[data-skin="14"] .focus-within\:border-blue-400:focus-within { border-color: #5C4A2A; }
+html[data-skin="14"] .bg-blue-500 { background-color: #5C4A2A; }   /* settings toggle ON */
+html[data-skin="14"] .bg-blue-700 { background-color: #5C4A2A; }   /* suggestion cursor (white text: 7.29:1) */
+html[data-skin="14"] .bg-blue-900,
+html[data-skin="14"] .bg-blue-900\/40.border-blue-500,
+html[data-skin="14"] .bg-blue-900\/50.border-blue-500 { background-color: rgba(92,74,42,.14); color: #5C4A2A; }
+html[data-skin="14"] .border-blue-400.text-blue-300 { color: #5C4A2A; }  /* ColorPicker active tab */
+
+/* Flat offset (papercut) shadow on context menu */
+html[data-skin="14"] .devhub-context-menu {
+  box-shadow: 3px 3px 0 #B8956A;
+}
+
+/* Ruled-lines background decoration */
+html[data-skin="14"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 23px,
+    rgba(0,0,150,0.04) 24px
+  );
+  z-index: -1;
+}
+
+/* Note editor */
+html[data-skin="14"] .note-editor .ProseMirror { color: #4A2E15; }
+html[data-skin="14"] .note-editor-form .ProseMirror { color: #2C1A0E; }
+html[data-skin="14"] .note-editor .ProseMirror h2,
+html[data-skin="14"] .note-editor .ProseMirror h3 { color: #2C1A0E; border-bottom-color: #B8956A; }
+html[data-skin="14"] .note-editor .ProseMirror strong { color: #2C1A0E; }
+html[data-skin="14"] .note-editor .ProseMirror em { color: #4A2E15; }
+html[data-skin="14"] .note-editor .ProseMirror code { background: #EDE3C8; color: #5C4A2A; font-family: Consolas, monospace; }
+html[data-skin="14"] .note-editor .ProseMirror pre { background: #E8E0D0; border-color: #B8956A; color: #4A2E15; font-family: Consolas, monospace; }
+html[data-skin="14"] .note-editor .ProseMirror a { color: #5C4A2A; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Count-badge digit tuning (defaults in index.css, geometry in
+   CountBadge.tsx). Skins whose body font isn't metrics-friendly for a
+   tiny circular badge swap the badge digits to a sans lining-figure
+   stack: Georgia (Editorial/Notebook) ships only old-style figures of
+   varying height, and Consolas (Terminal Pro) renders digits off-centre
+   horizontally under flex centring. The sans stack centres cleanly on
+   both axes with the default --badge-digit-nudge, so no per-skin nudge
+   override is needed.
+   ═══════════════════════════════════════════════════════════════════ */
+
+html[data-skin="02"],
+html[data-skin="05"],
+html[data-skin="14"] {
+  --badge-font-family: 'Segoe UI', Tahoma, sans-serif;
+}

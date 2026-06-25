@@ -1,0 +1,18 @@
+# Pre-push safety net: typecheck + the fast deterministic vitest tier.
+# Fail-fast — the first non-zero exit blocks the push.
+#
+# Intentionally does NOT run the e2e tier (`npm run test:e2e`): that builds the
+# app and launches Playwright/Electron (slow). E2E belongs in CI / manual runs;
+# keeping this gate fast (a few seconds) is what stops it being bypassed out of
+# annoyance.
+#
+# Escape hatch by design: `git push --no-verify` skips this hook.
+set -e
+
+echo "[pre-push] 1/2 typecheck…"
+npm run typecheck
+
+echo "[pre-push] 2/2 fast tests…"
+npm test
+
+echo "[pre-push] ✓ green — pushing."
